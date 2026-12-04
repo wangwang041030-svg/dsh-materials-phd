@@ -1,4 +1,4 @@
-"""
+﻿"""
 把上游教师名录与本次补抓的缺口院系合并，清洗后写入插件数据目录。
 
 清洗原则：
@@ -23,6 +23,32 @@ OUT = PLUGIN / "data" / "faculty.json"
 META = PLUGIN / "data" / "faculty-meta.json"
 
 WS = re.compile(r"[\s\u3000\u00a0]+")
+PII = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}|1[3-9]\d{9}")
+
+# 常见单姓（覆盖绝大多数）。不在表里的首字一律当非人名。
+SURNAMES = set(
+    "王李张刘陈杨黄赵吴周徐孙马朱胡郭何高林罗郑梁谢宋唐许韩冯邓曹彭曾肖田董袁潘于蒋蔡余杜叶程苏魏吕丁任沈姚卢姜崔钟谭陆汪范金石廖贾夏韦付方白邹孟熊秦邱江尹薛闫段雷侯龙史陶黎贺顾毛郝龚邵万钱严覃武戴莫孔向汤"
+    "常温康施文牛樊葛邢安齐易乔伍庞颜倪庄聂章鲁岳翟殷詹申欧耿关兰焦俞左柳甘祝包宁尚符舒阮柯纪梅童凌毕单季裴霍涂成苗谷盛曲翁冉骆蓝路游辛靳管柴蒙鲍华喻祁蒲房滕屈饶解牟艾尤阳时穆农司卓古吉缪简车项连芦麦褚娄窦戚岑景党宫费卜冷晏席卫米柏宗瞿桂全佟应臧闵苟邬边卞姬师和仇栾隋商刁沙荣巫寇桑郎甄丛仲虞敖巩明佘池查麻苑迟邝"
+)
+COMPOUND = {
+    "欧阳", "太史", "端木", "上官", "司马", "东方", "独孤", "南宫", "万俟", "闻人",
+    "夏侯", "诸葛", "尉迟", "公羊", "赫连", "澹台", "皇甫", "宗政", "濮阳", "公冶",
+    "太叔", "申屠", "公孙", "慕容", "仲孙", "钟离", "长孙", "宇文", "司徒", "鲜于",
+    "司空", "闾丘", "子车", "亓官", "司寇", "巫马", "公西", "颛孙", "壤驷", "公良",
+    "漆雕", "乐正", "宰父", "谷梁", "拓跋", "夹谷", "轩辕", "令狐", "段干", "百里",
+    "呼延", "东郭", "南门", "羊舌", "微生", "梁丘", "左丘", "东门", "西门", "第五",
+}
+
+
+def name_ok(n):
+    """中文姓名校验：2-3 字首字须为常见单姓；4 字须复姓开头。"""
+    if not n or not (2 <= len(n) <= 4):
+        return False
+    if not all("\u4e00" <= ch <= "\u9fa5" for ch in n):
+        return False
+    if len(n) == 4:
+        return n[:2] in COMPOUND
+    return n[0] in SURNAMES
 
 # 方向字段里出现就算污染的片段（教学、行政、兼职、履历、成果、联系方式）
 DIRT = [
@@ -55,10 +81,11 @@ RANK_BY_TITLE = [
 
 
 def clean_direction(raw):
-    """只保留方向性表述。清洗后为空则返回空串。"""
+    """只保留方向性表述。清洗后为空则返回空串。邮箱电话一律剔除。"""
     if not raw:
         return ""
     s = unicodedata.normalize("NFKC", str(raw))
+    s = PII.sub(" ", s)          # 邮箱/手机先干掉
     s = WS.sub(" ", s).strip()
 
     # 逐段切，按标点或分号断句，过滤掉含污染词的段
@@ -179,8 +206,12 @@ def main():
 
     merged = []
     seen = set()
+    rejected = 0
     for r in up:
         n = normalize(r, "cn-university-ai-labs")
+        if not name_ok(n["name"]):
+            rejected += 1
+            continue
         k = (n["university"], n["name"], n["school"])
         if k in seen:
             continue
@@ -189,12 +220,16 @@ def main():
     added = 0
     for r in gap:
         n = normalize(r, "local-crawl")
+        if not name_ok(n["name"]):
+            rejected += 1
+            continue
         k = (n["university"], n["name"], n["school"])
         if k in seen:
             continue
         seen.add(k)
         merged.append(n)
         added += 1
+    print(f"姓名校验未通过丢弃 {rejected} 条（多为导航词被误认为人名）")
 
     OUT.write_text(json.dumps(merged, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 

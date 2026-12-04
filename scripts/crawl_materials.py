@@ -160,7 +160,14 @@ def is_name(s):
 
 
 def strip_tags(html):
-    h = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html or "", flags=re.S | re.I)
+    h = html or ""
+    # HTML 实体先解掉，否则 &nbsp; 会混进文本
+    for ent, rep in (("&nbsp;", " "), ("&amp;", "&"), ("&lt;", "<"), ("&gt;", ">"),
+                     ("&quot;", '"'), ("&#39;", "'"), ("&mdash;", "—"), ("&ldquo;", "“"),
+                     ("&rdquo;", "”")):
+        h = h.replace(ent, rep)
+    h = re.sub(r"&#\d+;", " ", h)
+    h = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", h, flags=re.S | re.I)
     return re.sub(r"<[^>]+>", "\n", h)
 
 
@@ -294,17 +301,61 @@ BAD_CONTENT = ("博士，导师", "博士学位", "硕士学位", "本科学习"
                "发表论文", "授权专利", "科研项目", "基金项目", "获奖情况",
                "年毕业于", "年获得", "导师：", "@")
 
-TITLE_KW = ("教授", "研究员", "讲师", "工程师", "助教", "实验师")
+TITLE_WORDS = ("教授", "研究员", "讲师", "工程师", "助教", "实验师", "博导", "硕导")
+TITLE_LABELS = ("专业技术职务", "职称", "现任职称", "职务", "技术职务", "岗位")
+
+
+def _clean_title(s):
+    s = WS.sub("", s or "").strip(" ：:　")
+    if not s or len(s) > 24:
+        return ""
+    if not any(w in s for w in TITLE_WORDS):
+        return ""
+    return s
 
 
 def pick_title(lines, name):
-    """姓名所在行之后 1-3 行里找职称。"""
+    """
+    取职称，三条策略依次尝试：
+      A. 页面有「职称 / 专业技术职务」标签 → 取标签后的值（最准）
+      B. 姓名所在行（含姓名即可）后 1-4 行
+      C. 姓名行前后找第一个"纯职称"短行
+    """
+    # A. 标签法
     for i, l in enumerate(lines):
-        if l == name:
+        if any(lb in l for lb in TITLE_LABELS) and len(l) <= 12:
+            # 标签自带值，如「职称：教授」
+            m = re.search(r"[:：]\s*(.+)$", l)
+            if m:
+                t = _clean_title(m.group(1))
+                if t:
+                    return t
             for nxt in lines[i + 1:i + 4]:
-                if any(k in nxt for k in TITLE_KW) and len(nxt) <= 20:
-                    return nxt
+                t = _clean_title(nxt)
+                if t:
+                    return t
+
+    # B. 姓名行附近
+    for i, l in enumerate(lines):
+        if name in l and len(l) <= len(name) + 30:
+            for nxt in lines[i + 1:i + 5]:
+                t = _clean_title(nxt)
+                if t:
+                    return t
+
+    # C. 纯职称短行（限定在姓名行前 30 行内，避免抓到页脚）
+    idx = next((i for i, l in enumerate(lines) if name in l), -1)
+    if idx >= 0:
+        for l in lines[max(0, idx - 12):idx + 40]:
+            if l in TITLE_WORDS:
+                return l
     return ""
+
+
+DIRT_IN_DIRECTION = ("个人简历", "教育经历", "工作经历", "代表性论文", "发表论文",
+                     "授权专利", "科研项目", "主持项目", "获奖情况", "介绍",
+                     "学科专业", "办公电话", "电子邮箱", "联系方式", "返回顶部",
+                     "上一条", "下一条", "个人简介", "教师简介", "首页", "导航")
 
 
 def pick_direction(html):
@@ -318,7 +369,10 @@ def pick_direction(html):
         if hit is None:
             continue
         seg = line[len(hit):].lstrip(" ：:　\t")
-        parts = [seg] if seg else []
+        # 这一行只是栏目标题（「研究领域介绍」「研究方向」单独一行）→ 跳过继续找
+        if len(seg) <= 4:
+            continue
+        parts = [seg]
         for nxt in lines[i + 1:i + 8]:
             if any(nxt.startswith(h) or nxt == h for h in STOP_HEAD):
                 break
@@ -327,7 +381,11 @@ def pick_direction(html):
                 break
         body = WS.sub(" ", " ".join(parts)).strip(" ，,、;；。")
         if any(b in body for b in BAD_CONTENT):
-            return ""
+            continue
+        for d in DIRT_IN_DIRECTION:
+            j = body.find(d)
+            if j > 10:
+                body = body[:j].strip(" ，,、;；。")
         if 6 <= len(body):
             return body[:180]
     return ""
