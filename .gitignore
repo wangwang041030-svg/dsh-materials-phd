@@ -9,3 +9,5 @@ corpus/
 # 原始下载
 _upstream/
 *.log
+__pycache__/
+*.pyc
