@@ -1,0 +1,229 @@
+{
+  "verifiedAt": "2026-12-02",
+  "note": "院校与院系信息取自各校研究生招生网/学院官网，采集日期见上。院系代码与链接可直接点开核对。未采集到导师名单的院系，faculty 为空数组，使用时必须自行到官网核实，不得臆造。",
+  "schools": [
+    {
+      "id": "thu",
+      "name": "清华大学",
+      "tier": "顶尖",
+      "city": "北京",
+      "admissionUrl": "https://yz.tsinghua.edu.cn/",
+      "colleges": [
+        { "name": "材料学院", "code": "035", "url": "https://www.mse.tsinghua.edu.cn/", "admissionUrl": "https://yzbm.tsinghua.edu.cn/publish/s03/s0301/list?yxsdm=035", "directions": ["金属材料", "无机非金属", "复合材料", "能源材料", "计算材料"] },
+        { "name": "机械工程系", "code": "012", "url": "https://www.me.tsinghua.edu.cn/", "admissionUrl": "https://yzbm.tsinghua.edu.cn/publish/s03/s0301/list?yxsdm=012", "directions": ["机械设计", "制造", "机器人", "摩擦学"] },
+        { "name": "计算机科学与技术系", "code": "024", "url": "https://www.cs.tsinghua.edu.cn/", "admissionUrl": "https://yzbm.tsinghua.edu.cn/publish/s03/s0301/list?yxsdm=024", "directions": ["人工智能", "计算机系统", "网络", "数据库"] },
+        { "name": "交叉信息研究院", "code": "047", "url": "https://iiis.tsinghua.edu.cn/", "admissionUrl": "https://yzbm.tsinghua.edu.cn/publish/s03/s0301/list?yxsdm=047", "directions": ["理论计算机", "量子信息", "机器学习"] },
+        { "name": "数学科学系", "code": "042", "url": "https://www.math.tsinghua.edu.cn/", "admissionUrl": "https://yzbm.tsinghua.edu.cn/publish/s03/s0301/list?yxsdm=042", "directions": ["基础数学", "应用数学", "概率统计", "计算数学"] },
+        { "name": "自动化系", "code": "025", "url": "https://www.au.tsinghua.edu.cn/", "admissionUrl": "https://yzbm.tsinghua.edu.cn/publish/s03/s0301/list?yxsdm=025", "directions": ["控制理论", "模式识别", "导航制导"] },
+        { "name": "人工智能学院", "code": "094", "url": "https://www.tsinghua.edu.cn/", "admissionUrl": "https://yzbm.tsinghua.edu.cn/publish/s02/s0201/list?yxsdm=094", "directions": ["人工智能"] },
+        { "name": "集成电路学院", "code": "026", "url": "https://www.sic.tsinghua.edu.cn/", "admissionUrl": "https://yzbm.tsinghua.edu.cn/publish/s03/s0301/list?yxsdm=026", "directions": ["集成电路设计", "器件"] },
+        { "name": "核能与新能源技术研究院", "code": "101", "url": "https://www.inet.tsinghua.edu.cn/", "admissionUrl": "https://yzbm.tsinghua.edu.cn/publish/s03/s0301/list?yxsdm=101", "directions": ["核能", "新能源", "材料"] },
+        { "name": "航天航空学院", "code": "031", "url": "https://www.hy.tsinghua.edu.cn/", "admissionUrl": "https://yzbm.tsinghua.edu.cn/publish/s03/s0301/list?yxsdm=031", "directions": ["力学", "航空宇航"] },
+        { "name": "清华大学深圳国际研究生院", "code": "599", "url": "https://www.sigs.tsinghua.edu.cn/", "admissionUrl": "https://yzbm.tsinghua.edu.cn/publish/s03/s0301/list?yxsdm=599", "directions": ["材料与化工", "电子信息", "智能制造"] }
+      ]
+    },
+    {
+      "id": "pku",
+      "name": "北京大学",
+      "tier": "顶尖",
+      "city": "北京",
+      "admissionUrl": "https://admission.pku.edu.cn/",
+      "colleges": [
+        { "name": "材料科学与工程学院", "url": "https://www.mse.pku.edu.cn/", "admissionUrl": "https://www.mse.pku.edu.cn/jxzs/tzgg.htm", "directions": ["先进碳材料", "新能源材料", "光电子材料", "生命健康材料", "新结构材料"] },
+        { "name": "数学科学学院", "url": "https://math.pku.edu.cn/", "admissionUrl": "https://math.pku.edu.cn/yjs/yjszs/index.htm", "directions": ["基础数学", "应用数学", "概率统计", "计算数学", "信息科学"] },
+        { "name": "工学院", "url": "https://www.coe.pku.edu.cn/", "admissionUrl": "https://www.coe.pku.edu.cn/", "directions": ["力学", "材料", "能源", "生物医学工程"] },
+        { "name": "深圳研究生院新材料学院", "url": "https://sam.pkusz.edu.cn/", "admissionUrl": "https://sam.pkusz.edu.cn/", "directions": ["新材料"] }
+      ]
+    },
+    {
+      "id": "ustc",
+      "name": "中国科学技术大学",
+      "tier": "华五",
+      "city": "合肥",
+      "admissionUrl": "https://yz.ustc.edu.cn/",
+      "colleges": [
+        { "name": "数学科学学院", "url": "https://math.ustc.edu.cn/", "admissionUrl": "https://math.ustc.edu.cn/yjszs/list.htm", "directions": ["代数", "微分几何", "微分方程", "计算几何", "图论组合", "概率统计", "科学计算", "应用数学", "数学物理", "数论", "动力系统", "分析", "几何拓扑"] },
+        { "name": "材料科学与工程学院", "url": "https://mse.ustc.edu.cn/", "admissionUrl": "https://yz.ustc.edu.cn/", "directions": ["材料物理", "材料化学", "纳米材料"] },
+        { "name": "工程科学学院", "url": "https://seng.ustc.edu.cn/", "admissionUrl": "https://yz.ustc.edu.cn/", "directions": ["机械", "精密仪器", "力学", "热科学"] },
+        { "name": "计算机科学与技术学院", "url": "https://cs.ustc.edu.cn/", "admissionUrl": "https://yz.ustc.edu.cn/", "directions": ["人工智能", "计算机系统", "数据科学"] },
+        { "name": "大数据学院", "url": "https://sds.ustc.edu.cn/", "admissionUrl": "https://yz.ustc.edu.cn/", "directions": ["数据科学", "统计"] }
+      ]
+    },
+    {
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "tier": "华五",
+      "city": "上海",
+      "admissionUrl": "https://yzb.sjtu.edu.cn/",
+      "colleges": [
+        { "name": "材料科学与工程学院", "url": "https://smse.sjtu.edu.cn/", "admissionUrl": "https://smse.sjtu.edu.cn/rcpy/zsgz", "directions": ["金属基复合材料", "凝固科学", "焊接与激光制造", "轻合金", "高温材料", "硬碳负极/钠电", "镁合金"] },
+        { "name": "机械与动力工程学院", "url": "https://me.sjtu.edu.cn/", "admissionUrl": "https://me.sjtu.edu.cn/", "directions": ["机械制造", "机器人", "动力工程"] },
+        { "name": "电子信息与电气工程学院", "url": "https://www.seiee.sjtu.edu.cn/", "admissionUrl": "https://www.seiee.sjtu.edu.cn/", "directions": ["计算机", "自动化", "电子"] },
+        { "name": "数学科学学院", "url": "https://math.sjtu.edu.cn/", "admissionUrl": "https://math.sjtu.edu.cn/", "directions": ["基础数学", "应用数学", "统计"] }
+      ]
+    },
+    {
+      "id": "zju",
+      "name": "浙江大学",
+      "tier": "华五",
+      "city": "杭州",
+      "admissionUrl": "https://grs.zju.edu.cn/",
+      "colleges": [
+        { "name": "材料科学与工程学院", "url": "https://www.mse.zju.edu.cn/", "admissionUrl": "https://www.mse.zju.edu.cn/", "directions": ["金属材料", "无机非金属", "功能材料", "材料加工"] },
+        { "name": "机械工程学院", "url": "https://me.zju.edu.cn/", "admissionUrl": "https://me.zju.edu.cn/", "directions": ["机械设计", "制造", "机器人"] },
+        { "name": "计算机科学与技术学院", "url": "https://www.cs.zju.edu.cn/", "admissionUrl": "https://www.cs.zju.edu.cn/", "directions": ["人工智能", "计算机系统", "软件"] },
+        { "name": "数学科学学院", "url": "https://www.math.zju.edu.cn/", "admissionUrl": "https://www.math.zju.edu.cn/", "directions": ["基础数学", "应用数学", "统计"] }
+      ]
+    },
+    {
+      "id": "nju",
+      "name": "南京大学",
+      "tier": "华五",
+      "city": "南京",
+      "admissionUrl": "https://grawww.nju.edu.cn/",
+      "colleges": [
+        { "name": "数学学院", "url": "https://math.nju.edu.cn/", "admissionUrl": "https://math.nju.edu.cn/", "directions": ["基础数学", "应用数学", "计算数学", "概率统计"] },
+        { "name": "现代工程与应用科学学院", "url": "https://eng.nju.edu.cn/", "admissionUrl": "https://eng.nju.edu.cn/", "directions": ["材料", "光学工程", "能源"] },
+        { "name": "计算机科学与技术系", "url": "https://cs.nju.edu.cn/", "admissionUrl": "https://cs.nju.edu.cn/", "directions": ["人工智能", "软件自动化", "计算机系统"] }
+      ]
+    },
+    {
+      "id": "buaa",
+      "name": "北京航空航天大学",
+      "tier": "985强校",
+      "city": "北京",
+      "admissionUrl": "https://yzb.buaa.edu.cn/",
+      "colleges": [
+        { "name": "材料科学与工程学院", "url": "https://mse.buaa.edu.cn/", "admissionUrl": "https://mse.buaa.edu.cn/rcpy/yjsjy.htm", "directions": ["高温结构材料与涂层", "增材制造材料", "结构功能一体化材料", "信息功能与智能材料", "新能源材料", "材料智能设计"] },
+        { "name": "机械工程及自动化学院", "url": "https://www.me.buaa.edu.cn/", "admissionUrl": "https://www.me.buaa.edu.cn/", "directions": ["机械设计", "机器人", "航空制造"] },
+        { "name": "自动化科学与电气工程学院", "url": "https://dept3.buaa.edu.cn/", "admissionUrl": "https://dept3.buaa.edu.cn/", "directions": ["控制", "导航", "电气"] },
+        { "name": "计算机学院", "url": "https://scse.buaa.edu.cn/", "admissionUrl": "https://scse.buaa.edu.cn/", "directions": ["计算机软件", "人工智能", "网络"] },
+        { "name": "人工智能研究院", "url": "https://iai.buaa.edu.cn/", "admissionUrl": "https://iai.buaa.edu.cn/", "directions": ["人工智能"] },
+        { "name": "数学科学学院", "url": "https://math.buaa.edu.cn/", "admissionUrl": "https://math.buaa.edu.cn/", "directions": ["基础数学", "应用数学", "统计"] }
+      ]
+    },
+    {
+      "id": "bit",
+      "name": "北京理工大学",
+      "tier": "985",
+      "city": "北京",
+      "admissionUrl": "https://yz.bit.edu.cn/",
+      "colleges": [
+        { "name": "材料学院", "url": "https://sme.bit.edu.cn/", "admissionUrl": "https://sme.bit.edu.cn/", "directions": ["金属材料", "高分子", "能源材料", "含能材料"] },
+        { "name": "机械与车辆学院", "url": "https://me.bit.edu.cn/", "admissionUrl": "https://me.bit.edu.cn/", "directions": ["机械", "车辆", "机器人"] },
+        { "name": "自动化学院", "url": "https://ac.bit.edu.cn/", "admissionUrl": "https://ac.bit.edu.cn/", "directions": ["控制", "智能机器人"] },
+        { "name": "计算机学院", "url": "https://cs.bit.edu.cn/", "admissionUrl": "https://cs.bit.edu.cn/", "directions": ["计算机", "人工智能"] },
+        { "name": "数学与统计学院", "url": "https://math.bit.edu.cn/", "admissionUrl": "https://math.bit.edu.cn/", "directions": ["基础数学", "应用数学", "统计"] }
+      ]
+    },
+    {
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "tier": "C9",
+      "city": "哈尔滨/深圳/威海",
+      "admissionUrl": "https://yzb.hit.edu.cn/",
+      "colleges": [
+        { "name": "材料科学与工程学院", "url": "https://mse.hit.edu.cn/", "admissionUrl": "https://yzb.hit.edu.cn/22286/list.htm", "directions": ["金属材料", "复合材料", "焊接", "材料加工"] },
+        { "name": "机电工程学院", "url": "https://sme.hit.edu.cn/", "admissionUrl": "https://yzb.hit.edu.cn/22286/list.htm", "directions": ["机械制造", "机器人", "精密工程"] },
+        { "name": "航天学院", "url": "http://sa.hit.edu.cn/", "admissionUrl": "https://yzb.hit.edu.cn/22286/list.htm", "directions": ["控制科学与工程", "航空宇航", "力学", "光学工程", "电子科学与技术"] },
+        { "name": "计算机科学与技术学院", "url": "https://cs.hit.edu.cn/", "admissionUrl": "https://yzb.hit.edu.cn/22286/list.htm", "directions": ["人工智能", "计算机系统", "网络空间安全"] },
+        { "name": "数学学院", "url": "https://math.hit.edu.cn/", "admissionUrl": "https://yzb.hit.edu.cn/22286/list.htm", "directions": ["基础数学", "应用数学", "计算数学"] },
+        { "name": "哈尔滨工业大学（深圳）", "url": "http://www.hitsz.edu.cn/", "admissionUrl": "https://yzb.hit.edu.cn/22286/list.htm", "directions": ["材料", "机械", "计算机", "电子"] }
+      ]
+    },
+    {
+      "id": "hust",
+      "name": "华中科技大学",
+      "tier": "985",
+      "city": "武汉",
+      "admissionUrl": "https://gszs.hust.edu.cn/",
+      "colleges": [
+        { "name": "机械科学与工程学院", "url": "https://mse.hust.edu.cn/", "admissionUrl": "https://mse.hust.edu.cn/rcpy/yjsjy.htm", "directions": ["机器人化智能制造", "数字化设计与制造", "智能高速视觉测量", "具身智能与人机交互", "柔性电子", "机械电子"] },
+        { "name": "材料科学与工程学院", "url": "https://mat.hust.edu.cn/", "admissionUrl": "https://mat.hust.edu.cn/", "directions": ["材料学", "材料加工", "电子封装"] },
+        { "name": "计算机科学与技术学院", "url": "https://cs.hust.edu.cn/", "admissionUrl": "https://cs.hust.edu.cn/", "directions": ["计算机系统", "人工智能", "存储"] },
+        { "name": "数学与统计学院", "url": "https://maths.hust.edu.cn/", "admissionUrl": "https://maths.hust.edu.cn/", "directions": ["基础数学", "应用数学", "统计"] }
+      ]
+    },
+    {
+      "id": "bnu",
+      "name": "北京师范大学",
+      "tier": "985",
+      "city": "北京",
+      "admissionUrl": "https://yz.bnu.edu.cn/",
+      "colleges": [
+        { "name": "数学科学学院", "url": "https://math.bnu.edu.cn/", "admissionUrl": "https://math.bnu.edu.cn/yjs/index.htm", "directions": ["基础数学", "应用数学", "概率论与数理统计", "数学教育", "计算数学"] },
+        { "name": "物理学系", "url": "https://physics.bnu.edu.cn/", "admissionUrl": "https://physics.bnu.edu.cn/", "directions": ["凝聚态物理", "理论物理"] }
+      ]
+    },
+    {
+      "id": "sdu",
+      "name": "山东大学",
+      "tier": "985",
+      "city": "济南/青岛/威海",
+      "admissionUrl": "https://www.yz.sdu.edu.cn/",
+      "colleges": [
+        { "name": "数学学院", "url": "https://www.math.sdu.edu.cn/", "admissionUrl": "https://www.math.sdu.edu.cn/yjsjy.htm", "directions": ["基础数学", "应用数学", "计算数学", "概率统计", "金融数学", "密码学"] },
+        { "name": "材料科学与工程学院", "url": "https://www.mse.sdu.edu.cn/", "admissionUrl": "https://www.mse.sdu.edu.cn/", "directions": ["金属材料", "无机非金属", "材料加工"] }
+      ]
+    },
+    {
+      "id": "csu",
+      "name": "中南大学",
+      "tier": "985",
+      "city": "长沙",
+      "admissionUrl": "https://gra.csu.edu.cn/",
+      "colleges": [
+        { "name": "数学与统计学院", "url": "https://math.csu.edu.cn/", "admissionUrl": "https://math.csu.edu.cn/yjsjy.htm", "directions": ["应用数学", "基础数学", "信息与计算科学", "概率与统计"] },
+        { "name": "材料科学与工程学院", "url": "https://mse.csu.edu.cn/", "admissionUrl": "https://mse.csu.edu.cn/", "directions": ["有色金属材料", "粉末冶金", "材料加工"] }
+      ]
+    },
+    {
+      "id": "cumt",
+      "name": "中国矿业大学",
+      "tier": "211",
+      "city": "徐州",
+      "admissionUrl": "https://yjsb.cumt.edu.cn/",
+      "colleges": [
+        { "name": "数学学院", "url": "https://math.cumt.edu.cn/", "admissionUrl": "https://math.cumt.edu.cn/5659/list.htm", "directions": ["基础数学", "应用数学", "计算数学", "概率统计", "运筹学与控制论"] },
+        { "name": "材料与物理学院", "url": "https://cmp.cumt.edu.cn/", "admissionUrl": "https://cmp.cumt.edu.cn/", "directions": ["材料学", "材料加工", "物理"] },
+        { "name": "机电工程学院", "url": "https://cmee.cumt.edu.cn/", "admissionUrl": "https://cmee.cumt.edu.cn/", "directions": ["机械设计", "机械电子", "机器人"] }
+      ]
+    },
+    {
+      "id": "ustb",
+      "name": "北京科技大学",
+      "tier": "211",
+      "city": "北京",
+      "admissionUrl": "http://yzxc.ustb.edu.cn/",
+      "colleges": [
+        { "name": "材料科学与工程学院", "url": "https://mse.ustb.edu.cn/", "admissionUrl": "https://mse.ustb.edu.cn/zsjy/zsxx/index.htm", "directions": ["金属物理", "材料物理与化学", "材料加工", "腐蚀与防护", "粉末冶金", "新能源材料"] },
+        { "name": "机械工程学院", "url": "https://mece.ustb.edu.cn/", "admissionUrl": "https://mece.ustb.edu.cn/", "directions": ["机械设计", "机械制造", "工业设计"] },
+        { "name": "数理学院", "url": "https://shuli.ustb.edu.cn/", "admissionUrl": "https://shuli.ustb.edu.cn/", "directions": ["数学", "物理", "统计"] }
+      ]
+    },
+    {
+      "id": "xidian",
+      "name": "西安电子科技大学",
+      "tier": "211",
+      "city": "西安",
+      "admissionUrl": "https://gr.xidian.edu.cn/",
+      "colleges": [
+        { "name": "计算机科学与技术学院", "url": "https://cs.xidian.edu.cn/", "admissionUrl": "https://cs.xidian.edu.cn/yjsjy/zsxx.htm", "directions": ["计算机系统结构", "计算机软件与理论", "人工智能", "数据科学", "可信计算"] },
+        { "name": "电子工程学院", "url": "https://see.xidian.edu.cn/", "admissionUrl": "https://see.xidian.edu.cn/", "directions": ["信号与信息处理", "电路与系统", "电磁场与微波技术"] },
+        { "name": "通信工程学院", "url": "https://ste.xidian.edu.cn/", "admissionUrl": "https://ste.xidian.edu.cn/", "directions": ["通信与信息系统", "信息安全"] },
+        { "name": "数学与统计学院", "url": "https://math.xidian.edu.cn/", "admissionUrl": "https://math.xidian.edu.cn/", "directions": ["基础数学", "应用数学", "计算数学", "统计"] },
+        { "name": "人工智能学院", "url": "https://ai.xidian.edu.cn/", "admissionUrl": "https://ai.xidian.edu.cn/", "directions": ["智能科学与技术", "人工智能"] }
+      ]
+    },
+    {
+      "id": "xtu",
+      "name": "湘潭大学",
+      "tier": "双一流学科",
+      "city": "湘潭",
+      "admissionUrl": "https://yjsc.xtu.edu.cn/",
+      "colleges": [
+        { "name": "数学与计算科学学院", "url": "https://math.xtu.edu.cn/", "admissionUrl": "https://math.xtu.edu.cn/zsjy/bkzs.htm", "directions": ["基础数学", "计算数学", "应用数学", "概率统计", "运筹学与控制论", "图论组合"] }
+      ]
+    }
+  ]
+}

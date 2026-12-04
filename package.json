@@ -1,0 +1,42 @@
+{
+  "name": "dsh-materials-phd",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "保研定位与院校推荐工具包：5724 位教师名录、70 个学院、冲稳保分档、直博学硕专硕判定、英语适配核查，附官网可核验来源。",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "data",
+    "corpus",
+    "skills",
+    "scripts"
+  ],
+  "dependencies": {},
+  "optionalDependencies": {},
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dataSources": [
+    {
+      "name": "cn-university-ai-labs",
+      "url": "https://github.com/lmliheng/cn-university-ai-labs",
+      "license": "MIT",
+      "note": "教师名录主体来源，5334 条，快照 2026-10-06"
+    }
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

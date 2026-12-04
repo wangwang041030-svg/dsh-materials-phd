@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Graduate admission positioning",
+    "description": "Positions a student's profile into reach/match/safe tiers, decides direct-PhD vs academic vs professional master, checks English requirements, and recommends colleges with verifiable official links.",
+    "detail": "docs/DETAIL.md"
+  }
+}

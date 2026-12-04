@@ -1,0 +1,6 @@
+# dsh-materials-phd bundle patch.
+# `name` 指向 package.json 的 name，Node 模块解析据此找到插件。
+- insert:
+    - id: materials-phd
+      name: dsh-materials-phd
+      config: {}

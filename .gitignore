@@ -1,0 +1,11 @@
+# 采集输出与本地数据，不入库
+scripts/output/
+scripts/crawl_ledger.json
+scripts/gap_faculty.json
+data/faculty.json
+data/faculty-meta.json
+corpus/
+
+# 原始下载
+_upstream/
+*.log
